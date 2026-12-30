@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="جست‌وجو و ارزیابی سرنخ‌های خریدار قارچ در ایران؛ تفکیک خریدار مستقیم، فروشنده، حق‌العمل‌کاری و آگهی مختلط">
+  <meta name="description" content="نمایش و ارزیابی سرنخ‌های خریدار قارچ در ایران؛ تفکیک خریدار مستقیم، فروشنده، حق‌العمل‌کاری و آگهی مختلط">
   <title>سرنخ‌های خریدار قارچ | گارچ</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,9 +25,9 @@
       <div class="hero-copy">
         <p class="eyebrow">بررسی وب‌محور · ۲۹ دسامبر ۲۰۲۶</p>
         <h1>سرنخ‌های خریدار قارچ در ایران</h1>
-        <p class="lead">داده‌های استخراج‌شده را جست‌وجو کنید و نقش هر آگهی را از خریدار مستقیم تا فروشنده، حق‌العمل‌کاری و آگهی مختلط تشخیص دهید.</p>
+        <p class="lead">داده‌های استخراج‌شده را مرور کنید و نقش هر آگهی را از خریدار مستقیم تا فروشنده، حق‌العمل‌کاری و آگهی مختلط تشخیص دهید.</p>
         <div class="actions">
-          <a class="button primary" href="#leads">جست‌وجوی سرنخ‌ها</a>
+          <a class="button primary" href="#leads">مشاهده سرنخ‌ها</a>
           <a class="button secondary" href="mushroom_buyers.csv" download>دانلود CSV</a>
         </div>
       </div>
@@ -68,16 +68,12 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">داده‌های ساختاریافته</p>
-          <h2>جست‌وجو در سرنخ‌ها</h2>
+          <h2>فیلتر سرنخ‌ها</h2>
         </div>
         <span id="resultCount" class="result-count" aria-live="polite"></span>
       </div>
 
       <div class="filters" aria-label="فیلتر سرنخ‌ها">
-        <label class="search-field">
-          <span>جست‌وجو</span>
-          <input id="searchInput" type="search" placeholder="نام، شماره، شهر یا نوع قارچ…" autocomplete="off">
-        </label>
         <label>
           <span>طبقه‌بندی</span>
           <select id="classificationFilter"><option value="all">همه</option></select>
@@ -92,7 +88,7 @@
       <div id="leadsList" class="leads-list" aria-live="polite"></div>
       <div id="emptyState" class="empty-state" hidden>
         <strong>نتیجه‌ای پیدا نشد</strong>
-        <p>عبارت جست‌وجو یا فیلترها را تغییر دهید.</p>
+        <p>فیلتر طبقه‌بندی یا محل را تغییر دهید.</p>
       </div>
     </section>
 
