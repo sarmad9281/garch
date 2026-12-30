@@ -160,7 +160,7 @@ h3 { margin-bottom: 8px; font-size: 1.05rem; }
 .result-count { color: var(--muted); font-size: .85rem; white-space: nowrap; }
 .filters {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: 12px;
   align-items: end;
   margin: 24px 0;
@@ -271,7 +271,6 @@ code { direction: ltr; unicode-bidi: embed; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding: 30px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .filters { grid-template-columns: 1fr 1fr; }
   .lead-grid { grid-template-columns: repeat(2, 1fr); }
   .method-grid { grid-template-columns: 1fr; }
 }
