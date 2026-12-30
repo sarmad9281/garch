@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="جست‌وجو و ارزیابی سرنخ‌های خریدار قارچ در ایران؛ تفکیک خریدار مستقیم، فروشنده، حق‌العمل‌کاری و آگهی مختلط">
+  <title>سرنخ‌های خریدار قارچ | گارچ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="صفحه اصلی">
+      <span class="brand-mark" aria-hidden="true">🍄</span>
+      <span>گارچ <small>داده‌های خریدار قارچ</small></span>
+    </a>
+    <nav aria-label="ناوبری اصلی">
+      <a href="#leads">سرنخ‌ها</a>
+      <a href="#method">معیار ارزیابی</a>
+      <a href="https://github.com/sarmad9281/garch/blob/main/mushroom_buyers_report.md" target="_blank" rel="noopener">گزارش کامل</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">بررسی وب‌محور · ۲۹ دسامبر ۲۰۲۶</p>
+        <h1>سرنخ‌های خریدار قارچ در ایران</h1>
+        <p class="lead">داده‌های استخراج‌شده را جست‌وجو کنید و نقش هر آگهی را از خریدار مستقیم تا فروشنده، حق‌العمل‌کاری و آگهی مختلط تشخیص دهید.</p>
+        <div class="actions">
+          <a class="button primary" href="#leads">جست‌وجوی سرنخ‌ها</a>
+          <a class="button secondary" href="mushroom_buyers.csv" download>دانلود CSV</a>
+        </div>
+      </div>
+      <aside class="hero-warning">
+        <span class="warning-icon" aria-hidden="true">!</span>
+        <div>
+          <h2>نتیجه کلیدی</h2>
+          <p>هیچ آگهی مستقلی که همه معیارها را داشته باشد و خریدار مستقیم و فعلی را تأیید کند، پیدا نشد.</p>
+          <p><strong>اهواز/خوزستان:</strong> خریدار مستقیم فعلی تأیید نشد.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="stats" aria-label="خلاصه داده‌ها">
+      <article class="stat-card">
+        <span class="stat-label">رکوردهای ثبت‌شده</span>
+        <strong id="totalRecords">—</strong>
+        <span>سرنخ و آگهی طبقه‌بندی‌شده</span>
+      </article>
+      <article class="stat-card accent">
+        <span class="stat-label">خریدار مستقیم تأییدشده</span>
+        <strong id="verifiedRecords">—</strong>
+        <span>بر اساس معیار پنج‌گانه</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">قارچ در خوزستان</span>
+        <strong>۰</strong>
+        <span>آگهی در دسته پارسیانو</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">تاریخ بررسی</span>
+        <strong class="date-stat">۱۴۰۵/۱۰/۰۸</strong>
+        <span>بر اساس منابع واکشی‌شده</span>
+      </article>
+    </section>
+
+    <section id="leads" class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">داده‌های ساختاریافته</p>
+          <h2>جست‌وجو در سرنخ‌ها</h2>
+        </div>
+        <span id="resultCount" class="result-count" aria-live="polite"></span>
+      </div>
+
+      <div class="filters" aria-label="فیلتر سرنخ‌ها">
+        <label class="search-field">
+          <span>جست‌وجو</span>
+          <input id="searchInput" type="search" placeholder="نام، شماره، شهر یا نوع قارچ…" autocomplete="off">
+        </label>
+        <label>
+          <span>طبقه‌بندی</span>
+          <select id="classificationFilter"><option value="all">همه</option></select>
+        </label>
+        <label>
+          <span>محل</span>
+          <select id="locationFilter"><option value="all">همه</option></select>
+        </label>
+        <button id="resetFilters" class="button reset" type="button">حذف فیلترها</button>
+      </div>
+
+      <div id="leadsList" class="leads-list" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <strong>نتیجه‌ای پیدا نشد</strong>
+        <p>عبارت جست‌وجو یا فیلترها را تغییر دهید.</p>
+      </div>
+    </section>
+
+    <section id="method" class="method-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">شفافیت در ارزیابی</p>
+          <h2>چطور طبقه‌بندی شد؟</h2>
+        </div>
+      </div>
+      <div class="method-grid">
+        <article>
+          <h3>خریدار مستقیم و فعلی</h3>
+          <p>تنها با ذکر صریح خرید قارچ، نقش مستقیم، حجم یا دفعات، محل، تاریخ، قیمت/شرایط و مسیر تماس قابل ثبت است؛ تأیید مستقل یا تلفنی هم لازم است.</p>
+        </article>
+        <article>
+          <h3>تفکیک نقش‌ها</h3>
+          <p>فروشنده، کمپوست/بذر/تجهیزات، حق‌العمل‌کاری، آگهی مختلط و عمومی/نامرتبط جدا شده‌اند تا با خریدار قارچ اشتباه نشوند.</p>
+        </article>
+        <article>
+          <h3>احتیاط در تماس‌ها</h3>
+          <p>شماره‌ها و ایمیل‌ها صرفاً همان اطلاعات منتشرشده در منبع‌اند و با تماس تلفنی تأیید نشده‌اند. قبل از واریز وجه هویت طرف معامله را بررسی کنید.</p>
+        </article>
+      </div>
+      <div class="method-links">
+        <a href="https://github.com/sarmad9281/garch/blob/main/mushroom_buyers_report.md" target="_blank" rel="noopener">متن کامل گزارش ↗</a>
+        <a href="mushroom_buyers.csv" download>دریافت داده‌ها به صورت CSV ↓</a>
+        <a href="https://parsiano.ir/ad-categories/category/mushrooms/province/%d8%ae%d9%88%d8%b2%d8%b3%d8%aa%d8%a7%d9%86/" target="_blank" rel="noopener">منبع بررسی خوزستان ↗</a>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>یادآوری:</strong> این سایت یک پژوهش وب‌محور است، نه تأیید معامله یا تماس تلفنی. قیمت‌های ناسازگار فیلد آگهی‌ها نباید مبنای قیمت‌گذاری قرار گیرند.
+    </section>
+  </main>
+
+  <footer>
+    <span>گارچ · داده‌های خریدار قارچ</span>
+    <span>منبع داده: <code>mushroom_buyers.csv</code></span>
+  </footer>
+
+  <script src="leads.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
