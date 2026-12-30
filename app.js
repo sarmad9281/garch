@@ -32,7 +32,7 @@
   function leadCard(lead) {
     const sourceUrl = safeUrl(lead.source_url);
     const source = sourceUrl
-      ? `<a class="source-link" href="${sourceUrl}" target="_blank" rel="noopener">منبع ↗</a>`
+      ? `<a class="source-link" href="${sourceUrl}" target="_blank" rel="noopener"><span>مشاهده منبع</span><span class="source-icon" aria-hidden="true">↗</span></a>`
       : '';
     const verified = value(lead.current_direct_buyer_verified).trim().toLowerCase() === 'yes';
     const fields = [
