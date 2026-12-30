@@ -64,10 +64,10 @@
   }
 
   function render() {
-    const location = locationFilter.value;
-    const filtered = leads.filter((lead) =>
-      location === 'all' || value(lead.location) === location
-    );
+    const location = locationFilter && locationFilter.value ? locationFilter.value : 'all';
+    const filtered = location === 'all'
+      ? leads
+      : leads.filter((lead) => value(lead.location) === location);
     list.innerHTML = filtered.map(leadCard).join('');
     resultCount.textContent = `${filtered.length} از ${leads.length} رکورد`;
     emptyState.hidden = filtered.length !== 0;
@@ -77,12 +77,16 @@
   document.getElementById('verifiedRecords').textContent = leads.filter((lead) =>
     value(lead.current_direct_buyer_verified).trim().toLowerCase() === 'yes'
   ).length;
-  fillFilter(locationFilter, leads.map((lead) => lead.location));
-
-  locationFilter.addEventListener('change', render);
-  resetButton.addEventListener('click', () => {
+  if (locationFilter) {
+    fillFilter(locationFilter, leads.map((lead) => lead.location));
     locationFilter.value = 'all';
-    render();
-  });
+    locationFilter.addEventListener('change', render);
+  }
+  if (resetButton) {
+    resetButton.addEventListener('click', () => {
+      if (locationFilter) locationFilter.value = 'all';
+      render();
+    });
+  }
   render();
 })();
