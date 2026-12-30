@@ -1,7 +1,6 @@
 (() => {
   const leads = Array.isArray(window.MUSHROOM_LEADS) ? window.MUSHROOM_LEADS : [];
   const list = document.getElementById('leadsList');
-  const classificationFilter = document.getElementById('classificationFilter');
   const locationFilter = document.getElementById('locationFilter');
   const resultCount = document.getElementById('resultCount');
   const emptyState = document.getElementById('emptyState');
@@ -65,11 +64,9 @@
   }
 
   function render() {
-    const classification = classificationFilter.value;
     const location = locationFilter.value;
     const filtered = leads.filter((lead) =>
-      (classification === 'all' || value(lead.classification) === classification)
-      && (location === 'all' || value(lead.location) === location)
+      location === 'all' || value(lead.location) === location
     );
     list.innerHTML = filtered.map(leadCard).join('');
     resultCount.textContent = `${filtered.length} از ${leads.length} رکورد`;
@@ -80,13 +77,10 @@
   document.getElementById('verifiedRecords').textContent = leads.filter((lead) =>
     value(lead.current_direct_buyer_verified).trim().toLowerCase() === 'yes'
   ).length;
-  fillFilter(classificationFilter, leads.map((lead) => lead.classification));
   fillFilter(locationFilter, leads.map((lead) => lead.location));
 
-  classificationFilter.addEventListener('change', render);
   locationFilter.addEventListener('change', render);
   resetButton.addEventListener('click', () => {
-    classificationFilter.value = 'all';
     locationFilter.value = 'all';
     render();
   });
